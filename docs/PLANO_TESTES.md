@@ -33,6 +33,7 @@ Comando: `mvn -B -ntp -f ProdutosAPI/pom.xml verify`. O GitHub Actions executa t
 | --- | --- | --- |
 | FR-D01 | Cliente Dell recebe HTTP 4xx/5xx | Erro propagado, sem declarar POST bem-sucedido |
 | FR-D02 | Produto tem aspas ou Unicode | Serialização Gson preserva JSON válido |
+| FR-D03 | Dell consulta a lista com uma resposta HTTP 200 | Lista com produtos é lida e `[]` retorna um catálogo vazio. Corpo ausente, `null`, objeto, lista com item `null` e JSON truncado geram `IOException` em `DellAPIServiceTest`. |
 | FR-F01 | Fujioka recebe catálogo inválido ou status de falha | Não interpreta falha como lista vazia |
 | FR-F02 | Servlet Fujioka recebe erro da API | HTTP 502/503; não faz forward com catálogo parcial |
 | FR-F03 | JSP recebe texto de catálogo não confiável | Escape nos atributos/textos e nenhuma interpolação direta em JavaScript |

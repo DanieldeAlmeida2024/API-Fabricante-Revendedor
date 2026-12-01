@@ -108,6 +108,23 @@ public class DellAPIServiceTest extends TestCase {
         assertEquals("SSD", result.get(0).getProduto());
     }
 
+    public void testGetAllAcceptsEmptyArray() throws Exception {
+        responseBody.set("[]");
+        assertTrue(DellAPIService.getProdutos().isEmpty());
+    }
+
+    public void testGetAllRejectsMissingOrInvalidList() throws Exception {
+        for (String body : List.of("", "null", "{}", "[null]", "[")) {
+            responseBody.set(body);
+            try {
+                DellAPIService.getProdutos();
+                fail("Corpo sem uma lista válida deve causar erro: " + body);
+            } catch (IOException expected) {
+                assertEquals("Lista de produtos em formato inválido", expected.getMessage());
+            }
+        }
+    }
+
     public void testGet404AndMutationsRejectUpstreamError() throws Exception {
         responseStatus.set(404);
         try { DellAPIService.getProduto(700); fail(); } catch (IOException expected) { }

@@ -16,7 +16,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.Collections;
 import java.util.List;
 
 import static br.com.dellproducts.enums.Http.*;
@@ -89,7 +88,10 @@ public abstract class DellAPIService {
         try {
             Type listType = new TypeToken<List<Produto>>() {}.getType();
             List<Produto> products = gson.fromJson(response.body(), listType);
-            return products == null ? Collections.emptyList() : products;
+            if (products == null || products.contains(null)) {
+                throw new IOException("Lista de produtos em formato inválido");
+            }
+            return products;
         } catch (JsonSyntaxException e) {
             throw new IOException("Lista de produtos em formato inválido", e);
         }
