@@ -1,5 +1,10 @@
 # Versionamento — API Fabricante ↔ Revendedor
 
+## FR-MAIN 1.3.1 · 01/12/2026 — listagem do catálogo Dell
+
+- O cliente Dell aceita `[]` como catálogo vazio e propaga `IOException` quando o corpo da resposta não representa uma lista de produtos.
+- O caso FR-D03 cobre os dois resultados por HTTP local. A consulta por ID continua seguindo seu próprio contrato.
+
 ## FR-MAIN 1.3.0 · 14/11/2026 — Dell/Fujioka sobre main atual
 
 - Integra as correções de clientes HTTP propostas nos PRs antigos #3/#4 **apenas** nos módulos Dell e Fujioka.
