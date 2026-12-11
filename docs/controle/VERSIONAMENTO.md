@@ -1,5 +1,10 @@
 # Versionamento — API Fabricante ↔ Revendedor
 
+## FR-MAIN 1.3.2 · 10/12/2026 — runtime das ações do CI
+
+- Checkout 7.0.1, setup-java 6.3.0 e setup-python 7.1.0 executam com Node.js 24 no GitHub Actions.
+- A matriz continua compilando, testando e empacotando os três WARs com Temurin 17 e cache Maven por módulo. As anotações do compilador Java continuam habilitadas. As verificações documentais e da JSP continuam em Python 3.12.
+
 ## FR-MAIN 1.3.1 · 01/12/2026 — listagem do catálogo Dell
 
 - O cliente Dell aceita `[]` como catálogo vazio e propaga `IOException` quando o corpo da resposta não representa uma lista de produtos.
