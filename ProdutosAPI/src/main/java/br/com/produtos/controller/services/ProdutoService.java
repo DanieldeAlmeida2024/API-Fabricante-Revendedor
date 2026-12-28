@@ -131,6 +131,9 @@ public final class ProdutoService {
             return null;
         }
 
+        if (request.getCharacterEncoding() == null) {
+            request.setCharacterEncoding("UTF-8");
+        }
         StringBuilder body = new StringBuilder();
         try (Reader reader = request.getReader()) {
             char[] chunk = new char[4096];

@@ -90,6 +90,9 @@ class ProdutoServiceTest {
     void criaProdutoValidoERetorna201() throws Exception {
         json("{\"produto\":\"Mouse\",\"categoria\":\"Periféricos\",\"preco\":125.5}");
         service.post(request, response);
+        var leitura = inOrder(request);
+        leitura.verify(request).setCharacterEncoding("UTF-8");
+        leitura.verify(request).getReader();
         verify(dao).insertProduto(argThat(produto ->
             produto.getNomeProduto().equals("Mouse") &&
             produto.getCategoria().equals("Periféricos") &&
