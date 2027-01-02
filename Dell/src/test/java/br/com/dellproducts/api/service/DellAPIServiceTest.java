@@ -76,6 +76,22 @@ public class DellAPIServiceTest extends TestCase {
         }
     }
 
+    public void testConsultaDistingueAusenciaDeRespostaInvalida() throws Exception {
+        for (String json : List.of("null", "[]")) {
+            responseBody.set(json);
+            assertNull(DellAPIService.getProduto(3));
+        }
+        for (String json : List.of("", "   ", "[null]")) {
+            responseBody.set(json);
+            try {
+                DellAPIService.getProduto(3);
+                fail("Resposta inválida tratada como produto ausente: " + json);
+            } catch (IOException expected) {
+                assertEquals("Resposta de produto inválida", expected.getMessage());
+            }
+        }
+    }
+
     public void testGetSingleSupportsObjectResponse() throws Exception {
         responseStatus.set(200);
         responseBody.set("{\"id\":7,\"produto\":\"Mouse\",\"categoria\":\"Hardware\",\"preco\":25.5}");

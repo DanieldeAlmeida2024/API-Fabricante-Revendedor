@@ -1,5 +1,10 @@
 # Versionamento — API Fabricante ↔ Revendedor
 
+## FR-MAIN 1.3.3 · 02/01/2027 — respostas incompletas do catálogo
+
+- Dell e Fujioka distinguem falha de leitura de uma resposta legada de produto ausente. A consulta por ID continua aceitando `null` e `[]`.
+- A listagem da Fujioka passa a rejeitar itens nulos, como já fazia o Dell. Os casos FR-D04 e FR-F04 usam um servidor HTTP local.
+
 ## FR-MAIN 1.3.2 · 10/12/2026 — runtime das ações do CI
 
 - Checkout 7.0.1, setup-java 6.3.0 e setup-python 7.1.0 executam com Node.js 24 no GitHub Actions.

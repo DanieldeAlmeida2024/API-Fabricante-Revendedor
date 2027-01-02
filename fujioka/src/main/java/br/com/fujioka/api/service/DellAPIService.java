@@ -52,6 +52,7 @@ public abstract class DellAPIService {
             final Type listType = new TypeToken<List<ProdutoDell>>() {}.getType();
             final List<ProdutoDell> items = gson.fromJson(parsed, listType);
             if (items == null) throw new IOException("Catálogo indisponível");
+            if (items.contains(null)) throw new IOException("Catálogo contém produto nulo");
             return items;
         } catch (JsonSyntaxException | IllegalStateException e) {
             throw new IOException("JSON inválido no catálogo upstream", e);
@@ -65,6 +66,7 @@ public abstract class DellAPIService {
     public static ProdutoDell getProdutoDell(int id) throws IOException, InterruptedException {
         if (id <= 0) throw new IllegalArgumentException("ID deve ser positivo");
         final String raw = getJson(baseUrl() + "?id=" + id);
+        if (raw.isBlank()) throw new IOException("Resposta de produto inválida");
         try {
             final JsonElement parsed = JsonParser.parseString(raw);
             if (parsed.isJsonNull()) return null;
@@ -72,14 +74,17 @@ public abstract class DellAPIService {
             if (parsed.isJsonObject()) {
                 product = gson.fromJson(parsed, ProdutoDell.class);
             } else if (parsed.isJsonArray()) {
-                final List<ProdutoDell> values = parseCatalog(raw);
-                if (values.isEmpty()) return null;
-                if (values.size() != 1) throw new IOException("Consulta por ID retornou múltiplos produtos");
-                product = values.get(0);
+                if (parsed.getAsJsonArray().isEmpty()) return null;
+                if (parsed.getAsJsonArray().size() != 1) {
+                    throw new IOException("Consulta por ID retornou múltiplos produtos");
+                }
+                JsonElement item = parsed.getAsJsonArray().get(0);
+                if (!item.isJsonObject()) throw new IOException("Resposta de produto inválida");
+                product = gson.fromJson(item, ProdutoDell.class);
             } else {
                 throw new IOException("Formato inválido de produto upstream");
             }
-            if (product != null && product.getId() != id) {
+            if (product.getId() != id) {
                 throw new IOException("Catálogo upstream retornou ID diferente do solicitado");
             }
             return product;

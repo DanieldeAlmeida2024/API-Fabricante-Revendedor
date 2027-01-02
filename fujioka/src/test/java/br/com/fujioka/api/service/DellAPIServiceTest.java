@@ -54,6 +54,18 @@ public class DellAPIServiceTest extends TestCase {
         assertTrue(DellAPIService.getProdutosDell().isEmpty());
     }
 
+    public void testCatalogoRejeitaItensNulos() throws Exception {
+        for (String json : List.of("[null]", "[{\"id\":7},null]")) {
+            body.set(json);
+            try {
+                DellAPIService.getProdutosDell();
+                fail("Item nulo na listagem");
+            } catch (IOException expected) {
+                assertEquals("Catálogo contém produto nulo", expected.getMessage());
+            }
+        }
+    }
+
     public void testHttp503CannotBecomeEmptyCatalog() throws Exception {
         status.set(503);
         body.set("{\"error\":\"private server log\"}");
@@ -73,6 +85,22 @@ public class DellAPIServiceTest extends TestCase {
                 DellAPIService.getProdutosDell();
                 fail("invalid catalog must fail: " + raw);
             } catch (IOException expected) { }
+        }
+    }
+
+    public void testConsultaDistingueAusenciaDeRespostaInvalida() throws Exception {
+        for (String json : List.of("null", "[]")) {
+            body.set(json);
+            assertNull(DellAPIService.getProdutoDell(3));
+        }
+        for (String json : List.of("", "   ", "[null]")) {
+            body.set(json);
+            try {
+                DellAPIService.getProdutoDell(3);
+                fail("Resposta inválida tratada como produto ausente: " + json);
+            } catch (IOException expected) {
+                assertEquals("Resposta de produto inválida", expected.getMessage());
+            }
         }
     }
 

@@ -59,7 +59,9 @@ Os nomes das organizações são exemplos didáticos, não representam parceria 
 
 Os clientes Java **Dell** e **Fujioka** passaram a validar resposta HTTP antes de usar o corpo JSON. O Dell serializa produtos via Gson (incluindo aspas e Unicode) e não confirma operações POST/PUT/DELETE após um 4xx/5xx. Na Fujioka, falha da dependência vira HTTP **502**, interrupção vira **503**, e a JSP escapa atributos e texto do catálogo em vez de inserir nomes de produtos diretamente num literal JavaScript.
 
-Na listagem do Dell, `[]` representa um catálogo vazio. Um corpo ausente, JSON inválido, um valor fora do formato de lista ou um item `null` gera `IOException` no cliente HTTP.
+Em Dell e Fujioka, uma listagem vazia é `[]`. Se houver um item `null` entre produtos, o cliente rejeita toda a lista com `IOException`.
+
+Na consulta por ID, os clientes ainda aceitam `null` e `[]` como indicação de ausência em respostas 2xx legadas. Um corpo vazio, só com espaços ou com `[null]` gera `IOException`. A `ProdutosAPI` atual responde com HTTP 404 quando o ID não existe.
 
 Os três módulos têm builds independentes em Maven. Há testes de cliente HTTP com `HttpServer` local e testes estáticos para JSP; ainda **não existe evidência de uma execução E2E com Tomcat/Jasper ou de autenticação e TLS**. Os arquivos `.env.example` são modelos que o código Java não carrega automaticamente.
 

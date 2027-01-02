@@ -65,6 +65,7 @@ public abstract class DellAPIService {
     }
 
     static Produto decodeSingleProduct(String json) throws IOException {
+        if (json.isBlank()) throw new IOException("Resposta de produto inválida");
         try {
             JsonElement root = JsonParser.parseString(json);
             if (root.isJsonNull()) return null;
@@ -74,7 +75,9 @@ public abstract class DellAPIService {
                 if (root.getAsJsonArray().size() != 1) {
                     throw new IOException("Consulta por ID retornou múltiplos produtos");
                 }
-                return gson.fromJson(root.getAsJsonArray().get(0), Produto.class);
+                JsonElement item = root.getAsJsonArray().get(0);
+                if (!item.isJsonObject()) throw new IOException("Resposta de produto inválida");
+                return gson.fromJson(item, Produto.class);
             }
         } catch (JsonSyntaxException e) {
             throw new IOException("Resposta JSON inválida da API Produtos", e);
